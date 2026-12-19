@@ -1027,7 +1027,7 @@ def gestion_jeton():
     r = jsonify({'t': EXCEL_API_TOKEN}); r.headers['Cache-Control'] = 'no-store'; return r
 
 @app.route('/health')
-def health(): return {'status':'ok'}
+def health(): return {'status':'ok','app':'sar-gestion-artisan'}
 
 if __name__ == '__main__':
     from waitress import serve
