@@ -5,8 +5,8 @@ import json, os, hmac, hashlib, time, urllib.request, urllib.parse
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-PRODUCT_ID = 'A_REMPLIR'
-URL_ACHAT = 'https://A_REMPLIR.gumroad.com/l/sar-gestion-artisan'
+PRODUCT_ID = 'de3f_QT1NCq22sgiDY-yhg=='
+URL_ACHAT = 'https://chacal15.gumroad.com/l/sar-gestion-artisan'
 TRIAL_DAYS = 7
 RECHECK_DAYS = 7      # on revérifie la clé en ligne au plus une fois par semaine
 GRACE_DAYS = 30       # sans internet, la licence reste valable 30 jours après la dernière vérification
