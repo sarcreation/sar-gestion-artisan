@@ -25,7 +25,7 @@ def _deja_lance(port=8766):
     try:
         import urllib.request
         with urllib.request.urlopen('http://127.0.0.1:%d/health' % port, timeout=1.5) as r:
-            return r.status == 200 and b'ok' in r.read()
+            return r.status == 200 and b'sar-gestion-artisan' in r.read()
     except Exception:
         return False
 
