@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block title %}Détail de la facture{% endblock %}{% block content %}
+<section class="welcome"><div><span class="eyebrow">SUIVI DU DOCUMENT</span><h1>{{inv.filename}}</h1><p>Suivi de consultation et de règlement.</p></div></section>
+<section class="panel">
+<h2>Lien de consultation de la facture</h2>
+<p>Tu peux copier le lien directement ou copier le bouton bleu pour le coller dans Gmail.</p>
+<div class="copyline"><input id="invoice-link" readonly value="{{link}}"><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('invoice-link').value).then(()=>this.textContent='Lien copié !')">Copier le lien de consultation</button></div>
+<div class="mail-copy"><h3>Bouton bleu pour ton e-mail</h3><a class="preview" href="{{link}}">CONSULTER MA FACTURE</a><button type="button" onclick="copyInvoiceButton()">Copier le bouton bleu</button><p id="copy-status" class="muted" aria-live="polite"></p></div>
+<p><a href="{{url_for('invoice_pdf',token=inv.token)}}" target="_blank">Voir le PDF de la facture</a></p>
+<p>Montant : <b>{{(inv.amount|string).replace('.', ',') + ' €' if inv.amount else 'Non renseigné'}}</b></p>
+{% if inv.status=='payee' %}<p class="success">Facture marquée comme payée le {{inv.paid_at}}.</p>{% else %}{% if inv.opened_at %}<p><span class="status read">Lue</span> Consultation détectée le {{inv.opened_at}}.</p>{% else %}<p><span class="status">En attente</span> Aucune consultation détectée pour le moment.</p>{% endif %}<form method="post"><input type="hidden" name="_csrf" value="{{csrf_token}}"><button>Marquer comme payée</button></form><p class="muted">À utiliser uniquement après avoir vérifié la réception du virement ou du chèque.</p>{% endif %}
+<p class="muted">Le statut « Lu » indique qu'une consultation du lien a été détectée. Certains aperçus automatiques peuvent déclencher cette détection.</p>
+</section>
+<section class="panel"><h2>Historique</h2>{% if events %}<ul>{% for e in events %}<li>{{e.event}} — {{e.at}}</li>{% endfor %}</ul>{% else %}<p>Aucun événement enregistré.</p>{% endif %}</section>
+<a href="{{url_for('invoices_index')}}">← Retour aux factures</a>
+<script>async function copyInvoiceButton(){const link={{link|tojson}};const html='<a href="'+link.replaceAll('&','&amp;').replaceAll('"','&quot;')+'" style="display:inline-block;background:#1769d2;color:#fff;text-decoration:none;font-weight:bold;font-family:Arial,sans-serif;font-size:15px;padding:14px 22px;border-radius:6px">CONSULTER MA FACTURE</a>';try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([link],{type:'text/plain'})})]);document.getElementById('copy-status').textContent='Bouton bleu copié : tu peux le coller dans Gmail.'}catch(e){try{await navigator.clipboard.writeText(link);document.getElementById('copy-status').textContent='Lien copié. Colle-le dans ton e-mail.'}catch(_){document.getElementById('copy-status').textContent='La copie a été refusée par le navigateur.'}}}</script>
+{% endblock %}

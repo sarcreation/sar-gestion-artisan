@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101c32"><title>{% block title %}Espace devis{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css',v=4) }}"></head>
+<body class="{% block bodyclass %}{% endblock %}"><main class="wrap">
+<header class="topbar"><a class="brand" href="{{ url_for('index') if session.get('admin') else url_for('login') }}"><span class="brand-copy"><strong>SAR</strong><b>GESTION ARTISAN</b></span></a>
+{% if session.get('admin') and request.endpoint not in ['client', 'signed'] %}<nav class="topnav"><a href="/gestion">Logiciel</a><a href="{{ url_for('notifications') }}">E-mail</a><a href="{{ url_for('change_password') }}">Mot de passe</a><a class="nav-exit" href="{{ url_for('logout') }}">Déconnexion</a></nav>{% endif %}</header>
+{% with messages=get_flashed_messages() %}{% if messages %}<div class="flash">{% for m in messages %}{{m}}{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}<footer><span>SAR Gestion Artisan</span></footer></main></body></html>

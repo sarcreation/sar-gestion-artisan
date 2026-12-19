@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}<section class="panel narrow">
+{% if st.etat == 'active' %}<h1>Licence active ✓</h1><p>Clé : {{ st.cle }}</p><p><a class="btn" href="/gestion">Retour au logiciel</a></p>
+{% elif st.etat == 'essai' %}<h1>Essai gratuit</h1><p>Il te reste <b>{{ st.jours }} jour(s)</b> d'essai gratuit.</p>
+{% else %}<h1>Ton essai gratuit est terminé</h1><p>{% if st.invalide %}Ton abonnement n'est plus actif.{% else %}Les {{ jours_essai }} jours d'essai sont écoulés.{% endif %} Tes données sont conservées sur ton ordinateur : rien n'est perdu. Pour continuer, abonne-toi puis entre ta clé de licence.</p>{% endif %}
+{% if st.etat != 'active' %}<p><a class="btn pr" href="{{ achat }}" target="_blank" rel="noopener">S'abonner (10 € / an)</a></p>
+<form method="post" action="/licence/activer"><input type="hidden" name="_csrf" value="{{csrf_token}}"><label>Ma clé de licence</label><input name="cle" required autofocus placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX"><button>Activer</button></form>
+<p style="margin-top:18px"><a href="/api/gestion/state">Télécharger mes données (sauvegarde)</a>{% if st.etat == 'essai' %} · <a href="/gestion">Continuer l'essai</a>{% endif %}</p>{% endif %}
+</section>{% endblock %}

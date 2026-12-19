@@ -1,0 +1,6 @@
+Flask==3.1.1
+waitress==3.0.2
+pypdf==5.9.0
+reportlab==4.4.3
+keyring==25.6.0
+pillow

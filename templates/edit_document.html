@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Modifier {{ 'le devis' if kind == 'devis' else 'la facture' }}{% endblock %}
+{% block content %}
+<section class="welcome"><div><span class="eyebrow">ESPACE PROFESSIONNEL</span><h1>Modifier {{ 'le devis' if kind == 'devis' else 'la facture' }}</h1><p>Modifie les informations affichées dans le tableau de bord. Le PDF original reste inchangé.</p></div></section>
+<section class="panel" style="max-width:680px">
+  <form method="post" style="display:grid;gap:12px">
+    <input type="hidden" name="_csrf" value="{{csrf_token}}">
+    <label for="filename">Nom du fichier PDF</label>
+    <input id="filename" name="filename" value="{{document.filename}}" required maxlength="180" style="width:100%;padding:12px;border:1px solid #dce2eb;border-radius:10px;font:inherit">
+    {% if kind == 'facture' %}
+    <label for="invoice_number">Numéro de facture</label>
+    <input id="invoice_number" name="invoice_number" value="{{document.invoice_number or ''}}" maxlength="80" style="width:100%;padding:12px;border:1px solid #dce2eb;border-radius:10px;font:inherit">
+    <label for="amount">Montant en euros</label>
+    <input id="amount" name="amount" inputmode="decimal" value="{{document.amount or ''}}" placeholder="Ex. 450,00" style="width:100%;padding:12px;border:1px solid #dce2eb;border-radius:10px;font:inherit">
+    {% endif %}
+    <p class="muted">Attention : cette modification change uniquement les informations enregistrées dans l’application. Elle ne modifie pas le contenu du PDF.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="primary-btn" type="submit">Enregistrer</button><a class="button secondary" href="{{back_url}}">Annuler</a></div>
+  </form>
+</section>
+{% endblock %}
